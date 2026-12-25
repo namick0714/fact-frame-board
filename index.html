@@ -435,7 +435,7 @@
 "use strict";
 
 /* ================= KVdb ================= */
-var BUCKET = "6SBAnCLgRhP5YxJARpzyVx";
+var BUCKET = "F1HaqhQt3W2g6EeS5PwRDJ";
 var KV_BASE = "https://kvdb.io/" + BUCKET;
 var TTL = 31536000;
 
@@ -782,10 +782,10 @@ function renderHistory() {
 }
 
 function loadHistory() {
-  return kvList("result:").then(function (rows) {
+  return kvList("ff-result:").then(function (rows) {
     var results = [];
     rows.forEach(function (row) {
-      var keyId = row[0].slice("result:".length);
+      var keyId = row[0].slice("ff-result:".length);
       var parsed = parseResultValue(row[1], keyId);
       if (parsed) results.push(parsed);
     });
@@ -874,7 +874,7 @@ function stopPolling() {
 
 function pollOnce(id) {
   if (state.pollingId !== id) return;
-  kvGet("result:" + id).then(function (raw) {
+  kvGet("ff-result:" + id).then(function (raw) {
     if (state.pollingId !== id) return;
     if (raw) {
       var result = parseResultValue(raw, id);
@@ -949,7 +949,7 @@ document.getElementById("submitForm").addEventListener("submit", function (e) {
     status: "pending",
     createdAt: new Date().toISOString()
   });
-  kvSet("req:" + id, payload).then(function () {
+  kvSet("ff-req:" + id, payload).then(function () {
     input.value = "";
     startPolling(id, check.url);
     document.getElementById("statusBox").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -984,7 +984,7 @@ document.getElementById("refreshHistBtn").addEventListener("click", function () 
       var found = results.filter(function (r) { return r.id === paramId; })[0];
       if (found) { renderBoard(found); return; }
       // 결과가 아직 없으면 요청이 접수돼 있는지 확인하고 폴링 재개
-      kvGet("req:" + paramId).then(function (raw) {
+      kvGet("ff-req:" + paramId).then(function (raw) {
         if (raw) {
           var req = null;
           try { req = JSON.parse(raw); } catch (e) { /* 무시 */ }
@@ -1003,7 +1003,7 @@ document.getElementById("refreshHistBtn").addEventListener("click", function () 
       '<div class="empty"><p class="big">지난 분석을 불러오지 못했어요</p>' +
       "<p>인터넷 연결을 확인한 뒤 위의 새로고침 버튼을 눌러 주세요.</p></div>";
     if (paramId) {
-      kvGet("result:" + paramId).then(function (raw) {
+      kvGet("ff-result:" + paramId).then(function (raw) {
         var result = raw ? parseResultValue(raw, paramId) : null;
         if (result) renderBoard(result);
       }).catch(function () { /* 무시 */ });
