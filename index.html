@@ -470,10 +470,10 @@
 <script>
 "use strict";
 
-/* ================= 데이터 (GitHub 저장소) ================= */
+/* ================= 데이터 ================= */
+var BUCKET = "R6xeUskZqAKZHf2eYBkacg";
+var KV_BASE = "https://kvdb.io/" + BUCKET;
 var RESULTS_URL = "https://raw.githubusercontent.com/namick0714/fact-frame-board/main/results.json";
-var ISSUE_URL = "https://github.com/namick0714/fact-frame-board/issues/new";
-var pendingReq = {};
 function fetchResults() {
   return fetch(RESULTS_URL + "?_=" + Date.now(), {cache:"no-store"}).then(function(res){
     if (!res.ok) return [];
@@ -481,27 +481,16 @@ function fetchResults() {
   }).catch(function(){ return []; });
 }
 function kvGet(key) {
-  if (key.indexOf("ff-req:") === 0) {
-    var id = key.slice(7);
-    return Promise.resolve(pendingReq[id] ? JSON.stringify(pendingReq[id]) : null);
-  }
-  var rid = key.slice("ff-result:".length);
-  return fetchResults().then(function(list){
-    for (var i=0;i<list.length;i++) if (list[i].id === rid) return JSON.stringify(list[i]);
-    return null;
+  return fetch(KV_BASE + "/" + encodeURIComponent(key) + "?_=" + Date.now(), {cache:"no-store"}).then(function(res){
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error("서버 응답 오류 (" + res.status + ")");
+    return res.text();
   });
 }
 function kvSet(key, value) {
-  if (key.indexOf("ff-req:") === 0) {
-    var id = key.slice(7);
-    var data = JSON.parse(value);
-    pendingReq[id] = data;
-    var title = "분석 요청 " + id;
-    var body = data.url;
-    window.open(ISSUE_URL + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body), "_blank");
-    return Promise.resolve();
-  }
-  return Promise.resolve();
+  return fetch(KV_BASE + "/" + encodeURIComponent(key) + "?ttl=31536000", {method:"POST", body:value}).then(function(res){
+    if (!res.ok) throw new Error("저장에 실패했어요 (" + res.status + ")");
+  });
 }
 function kvList(prefix) {
   if (prefix === "ff-req:") return Promise.resolve([]);
