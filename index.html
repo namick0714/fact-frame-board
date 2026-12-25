@@ -927,7 +927,7 @@ function pollOnce(id) {
         showDoneStatus();
         try {
           if ("Notification" in window && Notification.permission === "granted") {
-            new Notification("팩트 프레임 보드", { body: "분석이 완료됐어요: " + (result.title || "") });
+            new Notification("팩트 프레임 보드", { body: "분석 완료" });
           }
         } catch (e) {}
         renderBoard(result, { scroll: true });
