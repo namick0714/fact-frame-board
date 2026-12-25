@@ -496,7 +496,7 @@ function kvFetch(path, options) {
   });
 }
 function kvGet(key) {
-  return kvFetch("/" + encodeURIComponent(key)).then(function (res) {
+  return kvFetch("/" + encodeURIComponent(key) + "?_=" + Date.now()).then(function (res) {
     if (res.status === 404) return null;
     if (!res.ok) throw new Error("서버 응답 오류 (" + res.status + ")");
     return res.text();
@@ -511,7 +511,7 @@ function kvSet(key, value) {
   });
 }
 function kvList(prefix) {
-  return kvFetch("/?prefix=" + encodeURIComponent(prefix) + "&values=true&format=json")
+  return kvFetch("/?prefix=" + encodeURIComponent(prefix) + "&values=true&format=json&_=" + Date.now())
     .then(function (res) {
       if (!res.ok) throw new Error("목록을 불러오지 못했어요 (" + res.status + ")");
       return res.json();
@@ -926,8 +926,21 @@ function stopPolling() {
   document.getElementById("submitBtn").disabled = false;
 }
 
+function updateSteps(stage) {
+  var order = ["접수", "추출", "대조", "완성"];
+  var idx = Math.max(0, order.indexOf(stage));
+  document.querySelectorAll("#steps .step").forEach(function (el, i) {
+    el.classList.toggle("done", i < idx);
+    el.classList.toggle("now", i === idx);
+  });
+  var titles = ["요청이 접수됐어요", "핵심 발언을 추출하고 있어요", "공적 기록과 대조하고 있어요", "분석이 완료됐어요"];
+  document.getElementById("statusTitle").textContent = titles[idx];
+}
 function pollOnce(id) {
   if (state.pollingId !== id) return;
+  kvGet("ff-req:" + id).then(function (rawReq) {
+    try { var rv = JSON.parse(rawReq || "{}"); if (rv.stage) updateSteps(rv.stage); } catch (e) {}
+  }).catch(function () {});
   kvGet("ff-result:" + id).then(function (raw) {
     if (state.pollingId !== id) return;
     if (raw) {
@@ -955,7 +968,7 @@ function pollOnce(id) {
 }
 function schedulePoll(id) {
   var waited = Date.now() - state.pollStartedAt;
-  var delay = waited > 10 * 60 * 1000 ? 15000 : 4000;
+  var delay = waited > 10 * 60 * 1000 ? 8000 : 2500;
   if (waited > 5 * 60 * 1000) {
     document.getElementById("statusNote").textContent =
       "평소보다 오래 걸리고 있어요. 분석은 계속 진행 중이니 조금만 더 기다려 주세요. 페이지를 새로고침해도 이 요청의 결과를 다시 확인할 수 있습니다.";
