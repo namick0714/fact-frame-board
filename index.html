@@ -470,58 +470,44 @@
 <script>
 "use strict";
 
-/* ================= KVdb ================= */
-var BUCKET = "F1HaqhQt3W2g6EeS5PwRDJ";
-var KV_BASE = "https://kvdb.io/" + BUCKET;
-var TTL = 31536000;
-
-function kvFetch(path, options) {
-  var ctrl = ("AbortController" in window) ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
-  var opts = options || {};
-  if (!opts.cache) opts.cache = "no-store";
-  if (ctrl) opts.signal = ctrl.signal;
-  return fetch(KV_BASE + path, opts).then(function (res) {
-    if (timer) clearTimeout(timer);
-    return res;
-  }, function (err) {
-    if (timer) clearTimeout(timer);
-    throw err;
-  });
+/* ================= 데이터 (GitHub 저장소) ================= */
+var RESULTS_URL = "https://raw.githubusercontent.com/namick0714/fact-frame-board/main/results.json";
+var ISSUE_URL = "https://github.com/namick0714/fact-frame-board/issues/new";
+var pendingReq = {};
+function fetchResults() {
+  return fetch(RESULTS_URL + "?_=" + Date.now(), {cache:"no-store"}).then(function(res){
+    if (!res.ok) return [];
+    return res.json();
+  }).catch(function(){ return []; });
 }
 function kvGet(key) {
-  return kvFetch("/" + encodeURIComponent(key) + "?_=" + Date.now()).then(function (res) {
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error("서버 응답 오류 (" + res.status + ")");
-    return res.text();
+  if (key.indexOf("ff-req:") === 0) {
+    var id = key.slice(7);
+    return Promise.resolve(pendingReq[id] ? JSON.stringify(pendingReq[id]) : null);
+  }
+  var rid = key.slice("ff-result:".length);
+  return fetchResults().then(function(list){
+    for (var i=0;i<list.length;i++) if (list[i].id === rid) return JSON.stringify(list[i]);
+    return null;
   });
 }
 function kvSet(key, value) {
-  return kvFetch("/" + encodeURIComponent(key) + "?ttl=" + TTL, {
-    method: "POST",
-    body: value
-  }).then(function (res) {
-    if (!res.ok) throw new Error("저장에 실패했어요 (" + res.status + ")");
-  });
+  if (key.indexOf("ff-req:") === 0) {
+    var id = key.slice(7);
+    var data = JSON.parse(value);
+    pendingReq[id] = data;
+    var title = "분석 요청 " + id;
+    var body = data.url;
+    window.open(ISSUE_URL + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body), "_blank");
+    return Promise.resolve();
+  }
+  return Promise.resolve();
 }
 function kvList(prefix) {
-  return kvFetch("/?prefix=" + encodeURIComponent(prefix) + "&values=true&format=json&_=" + Date.now())
-    .then(function (res) {
-      if (!res.ok) throw new Error("목록을 불러오지 못했어요 (" + res.status + ")");
-      return res.json();
-    })
-    .then(function (data) {
-      var rows = [];
-      if (Array.isArray(data)) {
-        data.forEach(function (row) {
-          if (Array.isArray(row) && row.length >= 2) rows.push([String(row[0]), row[1]]);
-          else if (row && typeof row === "object" && "key" in row) rows.push([String(row.key), row.value]);
-        });
-      } else if (data && typeof data === "object") {
-        Object.keys(data).forEach(function (k) { rows.push([k, data[k]]); });
-      }
-      return rows;
-    });
+  if (prefix === "ff-req:") return Promise.resolve([]);
+  return fetchResults().then(function(list){
+    return list.map(function(r){ return ["ff-result:" + r.id, JSON.stringify(r)]; });
+  });
 }
 
 /* ================= 상수 / 유틸 ================= */
