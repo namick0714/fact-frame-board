@@ -925,6 +925,11 @@ function pollOnce(id) {
       if (result) {
         stopPolling();
         showDoneStatus();
+        try {
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("팩트 프레임 보드", { body: "분석이 완료됐어요: " + (result.title || "") });
+          }
+        } catch (e) {}
         renderBoard(result, { scroll: true });
         loadHistory().catch(function () { /* 보드는 이미 표시됨 */ });
         toast("분석이 완료됐어요. 보드를 확인하세요.");
@@ -998,6 +1003,7 @@ document.getElementById("submitForm").addEventListener("submit", function (e) {
     mine.unshift({ id: id, url: check.url, createdAt: new Date().toISOString() });
     localStorage.setItem("ff-my-reqs", JSON.stringify(mine.slice(0, 20)));
   } catch (e) {}
+  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
   kvSet("ff-req:" + id, payload).then(function () {
     input.value = "";
     startPolling(id, check.url);
