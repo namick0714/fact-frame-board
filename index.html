@@ -1068,6 +1068,18 @@ function showView(name){
 }
 document.getElementById("navHome").addEventListener("click",function(){showView("home")});
 document.getElementById("navHistory").addEventListener("click",function(){showView("history");loadHistory();});
+var _tx=null,_ty=null;
+document.addEventListener("touchstart",function(e){_tx=e.touches[0].clientX;_ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener("touchend",function(e){
+  if(_tx===null)return;
+  var dx=e.changedTouches[0].clientX-_tx, dy=e.changedTouches[0].clientY-_ty;
+  _tx=null;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
+  var cur=document.querySelector(".view.active");
+  var name=cur?cur.id.replace("view","").toLowerCase():"home";
+  if(dx<0&&name!=="history"){showView("history");loadHistory();}
+  else if(dx>0&&name==="history"){showView("home");}
+},{passive:true});
 document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){showView(b.getAttribute("data-goto"))})});
 var _renderBoard=renderBoard;
 renderBoard=function(result,opts){_renderBoard(result,opts);showView("result");};
