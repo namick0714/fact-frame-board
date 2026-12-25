@@ -445,17 +445,17 @@
   <!-- ===== 4단계 등급 범례 ===== -->
   <section class="legend" aria-label="판명 등급 범례">
     <div class="legend-item g-fact"><span class="num">1</span><div><h3>사실</h3><p>공적 기록과 일치하는 발언·주장</p></div></div>
-    <div class="legend-item g-pending"><span class="num">2</span><div><h3>확인 필요</h3><p>수사·재판 진행 중이라 확정 기록이 없음</p></div></div>
-    <div class="legend-item g-caution"><span class="num">3</span><div><h3>주의 · 오해 소지</h3><p>사실과 과장이 섞인 프레이밍</p></div></div>
-    <div class="legend-item g-false"><span class="num">4</span><div><h3>거짓</h3><p>공식 기록과 배치되거나, 근거 없는 주관을 사실인 양 단정</p></div></div>
+    <div class="legend-item g-pending"><span class="num">2</span><div><h3>불명</h3><p>수사·재판 진행 중이라 확정 기록이 없음</p></div></div>
+    <div class="legend-item g-caution"><span class="num">3</span><div><h3>주의</h3><p>프레이밍 — 사실과 과장이 섞인 주장</p></div></div>
+    <div class="legend-item g-false"><span class="num">4</span><div><h3>거짓</h3><p>강한 프레이밍 — 공식 기록과 배치되거나, 근거 없는 주관을 사실인 양 단정</p></div></div>
   </section>
   <!-- ===== 한계 안내 ===== -->
   <footer>
     <h2>읽기 전에 알아둘 점</h2>
     <p>뉴스·기사 링크를 넣으면 대립하는 두 주체의 핵심 발언·주장을 뽑아 <strong>왼쪽과 오른쪽 대결 구도</strong>로 나란히 놓고, 공적 기록과 대조한 판명 등급을 붙여 보여줍니다. 정치뿐 아니라 경제, 과학, 스포츠, 기업 분쟁 등 어느 분야에서든 양측의 프레임 전략과 진위를 한눈에 비교하세요.</p>
-    <p><b>판명 기준 — 공적 기록만 근거로 삼습니다.</b> 정부 부처 <b>공식 발표</b>, 국가 수사기관 <b>확정 발표</b>, 법원 <b>확정 판결문</b> 같은 공적 기록만 검증 근거로 씁니다. <span class="exclude">미확정 검찰 공소장이나 일방적 의혹은 근거에서 배제</span>합니다. 그래서 수사·재판이 끝나지 않은 사안은 단정하지 않고 ‘확인 필요’로 남깁니다.</p>
+    <p><b>판명 기준 — 공적 기록만 근거로 삼습니다.</b> 정부 부처 <b>공식 발표</b>, 국가 수사기관 <b>확정 발표</b>, 법원 <b>확정 판결문</b> 같은 공적 기록만 검증 근거로 씁니다. <span class="exclude">미확정 검찰 공소장이나 일방적 의혹은 근거에서 배제</span>합니다. 그래서 수사·재판이 끝나지 않은 사안은 단정하지 않고 ‘불명’으로 남깁니다.</p>
     <p>이 보드의 판명은 발언을 공적 기록과 대조한 결과일 뿐, 최종 판단은 이용자 본인의 몫입니다. 각 문구를 눌러 근거가 된 공공기록 원문 요지와 해설을 직접 확인하고 주체적으로 판단해 주세요.</p>
-    <p>수사·재판이 진행 중인 사안은 확정 기록이 나올 때까지 ‘확인 필요’로 남으며, 이후 확정 발표나 판결이 나오면 등급이 달라질 수 있습니다.</p>
+    <p>수사·재판이 진행 중인 사안은 확정 기록이 나올 때까지 ‘불명’으로 남으며, 이후 확정 발표나 판결이 나오면 등급이 달라질 수 있습니다.</p>
     <p>이 페이지는 개인용 수준의 보안으로 운영됩니다. 링크를 아는 사람은 분석 요청과 결과를 볼 수 있으니, 민감한 정보가 담긴 주소는 넣지 마세요.</p>
   </footer>
   </section>
@@ -510,9 +510,9 @@ function kvList(prefix) {
 /* ================= 상수 / 유틸 ================= */
 var GRADES = {
   fact:    { num: "1", label: "사실",           desc: "공적 기록과 일치합니다." },
-  false:   { num: "4", label: "거짓",           desc: "공식 기록과 배치되거나, 근거 없는 주관을 사실인 양 단정합니다." },
-  caution: { num: "3", label: "주의 · 오해 소지", desc: "사실과 과장이 섞인 프레이밍입니다." },
-  pending: { num: "2", label: "확인 필요",       desc: "수사·재판 진행 중이라 확정 기록이 없습니다." }
+  false:   { num: "4", label: "거짓",           desc: "강한 프레이밍 — 공식 기록과 배치되거나, 근거 없는 주관을 사실인 양 단정합니다." },
+  caution: { num: "3", label: "주의", desc: "프레이밍 — 사실과 과장이 섞인 주장입니다." },
+  pending: { num: "2", label: "불명",           desc: "수사·재판 진행 중이거나 확정 기록이 없어 알 수 없습니다." }
 };
 var GRADE_ORDER = ["fact", "pending", "caution", "false"];
 var SIDES = {
