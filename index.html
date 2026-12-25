@@ -1050,15 +1050,11 @@ document.getElementById("refreshHistBtn").addEventListener("click", function () 
           var req = null;
           try { req = JSON.parse(raw); } catch (e) { /* 무시 */ }
           startPolling(paramId, (req && safeUrl(req.url)) || "");
-        } else if (results.length) {
-          renderBoard(results[0]);
         }
-      }).catch(function () {
-        if (results.length) renderBoard(results[0]);
-      });
+      }).catch(function () {});
       return;
     }
-    if (results.length) renderBoard(results[0]);
+    showView("home");
   }).catch(function () {
     document.getElementById("historyArea").innerHTML =
       '<div class="empty"><p class="big">지난 분석을 불러오지 못했어요</p>' +
