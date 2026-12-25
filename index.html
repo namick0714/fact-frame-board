@@ -493,7 +493,15 @@ function kvSet(key, value) {
   });
 }
 function kvList(prefix) {
-  if (prefix === "ff-req:") return Promise.resolve([]);
+  if (prefix === "ff-req:") {
+    var mine = [];
+    try { mine = JSON.parse(localStorage.getItem("ff-my-reqs") || "[]"); } catch (e) {}
+    return Promise.all(mine.map(function (r) {
+      return kvGet("ff-req:" + r.id).then(function (raw) {
+        return raw ? ["ff-req:" + r.id, raw] : null;
+      }).catch(function () { return null; });
+    })).then(function (rows) { return rows.filter(Boolean); });
+  }
   return fetchResults().then(function(list){
     return list.map(function(r){ return ["ff-result:" + r.id, JSON.stringify(r)]; });
   });
@@ -985,6 +993,11 @@ document.getElementById("submitForm").addEventListener("submit", function (e) {
     status: "pending",
     createdAt: new Date().toISOString()
   });
+  try {
+    var mine = JSON.parse(localStorage.getItem("ff-my-reqs") || "[]");
+    mine.unshift({ id: id, url: check.url, createdAt: new Date().toISOString() });
+    localStorage.setItem("ff-my-reqs", JSON.stringify(mine.slice(0, 20)));
+  } catch (e) {}
   kvSet("ff-req:" + id, payload).then(function () {
     input.value = "";
     startPolling(id, check.url);
