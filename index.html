@@ -1038,7 +1038,7 @@ document.getElementById("refreshHistBtn").addEventListener("click", function () 
 /* ================= 초기 로딩 ================= */
 (function init() {
   var paramId = null;
-  try { paramId = new URL(window.location.href).searchParams.get("id"); } catch (e) { /* 무시 */ }
+  paramId = null; /* 기본 초기 페이지는 새 분석하기 */
 
   loadHistory().then(function (results) {
     if (paramId) {
