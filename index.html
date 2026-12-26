@@ -374,7 +374,7 @@
   <!-- ===== URL 입력 ===== -->
   <section class="panel submit-panel">
     <h2>뉴스 링크로 분석 요청하기</h2>
-    <p class="hint">기사 URL이나 자막이 있는 유튜브 영상 링크를 붙여넣으면 핵심 발언·주장 추출과 공적 기록 대조를 시작합니다. 정치, 경제, 과학, 스포츠 등 분야는 가리지 않습니다.<br>자막이 없는 유튜브 영상은 처리가 불가능할 수 있어요.</p>
+    <p class="hint">· 기사·자막 있는 유튜브 링크 입력<br>· 자막 없는 영상은 처리 불가 가능</p>
     <form id="submitForm" novalidate>
       <div class="form-row">
         <div class="url-box">
@@ -407,7 +407,7 @@
       <span class="elapsed" id="elapsed"></span>
     </div>
     <p class="url-line" id="statusUrl"></p>
-    <p class="guide" id="statusGuide">기사 본문에서 양측 핵심 발언·주장을 뽑고, 공적 기록과 하나씩 대조하고 있어요. 보통 몇 분 걸릴 수 있으며, 끝나면 이 화면에 보드가 자동으로 표시됩니다. 이 페이지를 열어 둔 채 기다려 주세요.</p>
+    <p class="guide" id="statusGuide">· 핵심 발언 추출·공적 기록 대조 중<br>· 완료 시 자동 표시 · 페이지 열어두기</p>
     <div class="steps" id="steps">
       <span class="step done"><span class="dot"></span>요청 접수</span>
       <span class="step now"><span class="dot"></span>핵심 발언 추출</span>
@@ -430,7 +430,7 @@
   <div id="boardArea">
     <div class="empty">
       <p class="big">아직 표시할 분석 결과가 없어요</p>
-      <p>위에서 뉴스 링크를 넣어 분석을 요청하거나, 아래 히스토리에서 지난 분석을 골라 보세요.</p>
+      <p>· 링크 입력 또는 지난 분석 선택</p>
     </div>
   </div>
 
@@ -453,19 +453,25 @@
   <section class="explain" id="explainBox">
   <!-- ===== 4단계 등급 범례 ===== -->
   <section class="legend" aria-label="판명 등급 범례">
-    <div class="legend-item g-fact"><span class="num">1</span><div><h3>사실</h3><p>공적 기록과 일치하는 발언·주장</p></div></div>
-    <div class="legend-item g-pending"><span class="num">2</span><div><h3>불명</h3><p>수사·재판 진행 중이라 확정 기록이 없음</p></div></div>
-    <div class="legend-item g-caution"><span class="num">3</span><div><h3>주의</h3><p>프레이밍 — 사실과 과장이 섞인 주장</p></div></div>
-    <div class="legend-item g-false"><span class="num">4</span><div><h3>거짓</h3><p>강한 프레이밍 — 공식 기록과 배치되거나, 근거 없는 주관을 사실인 양 단정</p></div></div>
+    <div class="legend-item g-fact"><span class="num">1</span><div><h3>사실</h3><p>공적 기록과 일치</p></div></div>
+    <div class="legend-item g-pending"><span class="num">2</span><div><h3>불명</h3><p>확정 기록 없음·확인 불가</p></div></div>
+    <div class="legend-item g-caution"><span class="num">3</span><div><h3>주의</h3><p>프레이밍: 사실+과장 혼합</p></div></div>
+    <div class="legend-item g-false"><span class="num">4</span><div><h3>거짓</h3><p>강한 프레이밍: 기록 배치·근거 없는 단정</p></div></div>
   </section>
   <!-- ===== 한계 안내 ===== -->
   <footer>
     <h2>읽기 전에 알아둘 점</h2>
-    <p>뉴스·기사 링크를 넣으면 대립하는 두 주체의 핵심 발언·주장을 뽑아 <strong>왼쪽과 오른쪽 대결 구도</strong>로 나란히 놓고, 공적 기록과 대조한 판명 등급을 붙여 보여줍니다. 정치뿐 아니라 경제, 과학, 스포츠, 기업 분쟁 등 어느 분야에서든 양측의 프레임 전략과 진위를 한눈에 비교하세요.</p>
-    <p><b>판명 기준 — 공적 기록만 근거로 삼습니다.</b> 정부 부처 <b>공식 발표</b>, 국가 수사기관 <b>확정 발표</b>, 법원 <b>확정 판결문</b> 같은 공적 기록만 검증 근거로 씁니다. <span class="exclude">미확정 검찰 공소장이나 일방적 의혹은 근거에서 배제</span>합니다. 그래서 수사·재판이 끝나지 않은 사안은 단정하지 않고 ‘불명’으로 남깁니다.</p>
-    <p>이 보드의 판명은 발언을 공적 기록과 대조한 결과일 뿐, 최종 판단은 이용자 본인의 몫입니다. 각 문구를 눌러 근거가 된 공공기록 원문 요지와 해설을 직접 확인하고 주체적으로 판단해 주세요.</p>
-    <p>수사·재판이 진행 중인 사안은 확정 기록이 나올 때까지 ‘불명’으로 남으며, 이후 확정 발표나 판결이 나오면 등급이 달라질 수 있습니다.</p>
-    <p>이 페이지는 개인용 수준의 보안으로 운영됩니다. 링크를 아는 사람은 분석 요청과 결과를 볼 수 있으니, 민감한 정보가 담긴 주소는 넣지 마세요.</p>
+    <p>· 대립 두 주체 주장, 좌우 대결 구도 표시</p>
+    <p>· 분야 무관: 정치·경제·과학·스포츠·기업 분쟁 등</p>
+    <p>· 근거: <b>공적 기록만</b> (공식 발표·확정 발표·확정 판결)</p>
+    <p>· 제외: <span class="exclude">미확정 공소장·일방 의혹</span></p>
+    <p>· 공격 목적 프레이밍만 3·4번</p>
+    <p>· 방어 주장은 근거 없으면 2번 불명</p>
+    <p>· 개인 의견은 평가 제외</p>
+    <p>· 진행 중 사안은 불명, 확정 시 등급 변경 가능</p>
+    <p>· 최종 판단은 독자 몫</p>
+    <p>· 문구 클릭 시 근거·해설 확인</p>
+    <p>· 개인용 보안: 민감한 주소 입력 금지</p>
   </footer>
   </section>
 </div>
@@ -518,10 +524,10 @@ function kvList(prefix) {
 
 /* ================= 상수 / 유틸 ================= */
 var GRADES = {
-  fact:    { num: "1", label: "사실",           desc: "공적 기록과 일치합니다." },
-  false:   { num: "4", label: "거짓",           desc: "강한 프레이밍 — 공식 기록과 배치되거나, 근거 없는 주관을 사실인 양 단정합니다." },
-  caution: { num: "3", label: "주의", desc: "프레이밍 — 사실과 과장이 섞인 주장입니다." },
-  pending: { num: "2", label: "불명",           desc: "수사·재판 진행 중이거나 확정 기록이 없어 알 수 없습니다." }
+  fact:    { num: "1", label: "사실",           desc: "공적 기록과 일치" },
+  false:   { num: "4", label: "거짓",           desc: "강한 프레이밍: 기록 배치·근거 없는 단정" },
+  caution: { num: "3", label: "주의", desc: "프레이밍: 사실+과장 혼합" },
+  pending: { num: "2", label: "불명",           desc: "확정 기록 없음·확인 불가" }
 };
 var GRADE_ORDER = ["fact", "pending", "caution", "false"];
 var SIDES = {
@@ -785,7 +791,7 @@ function renderHistory() {
   var area = document.getElementById("historyArea");
   if (!state.history.length) {
     area.innerHTML = '<div class="empty"><p class="big">아직 분석 완료된 기사가 없어요</p>' +
-      "<p>뉴스 링크를 넣어 첫 분석을 요청해 보세요. 완료된 분석은 여기에 쌓입니다.</p></div>";
+      "<p>· 링크 입력 시 여기에 기록</p></div>";
     return;
   }
   area.innerHTML = '<div class="history-grid">' + state.history.map(function (r) {
@@ -870,8 +876,8 @@ function showStatus(url) {
   box.classList.add("show");
   box.classList.remove("done-state");
   document.getElementById("statusTitle").textContent = "분석 중입니다";
-  document.getElementById("statusGuide").textContent =
-    "기사 본문에서 양측 핵심 발언·주장을 뽑고, 공적 기록과 하나씩 대조하고 있어요. 보통 몇 분 걸릴 수 있으며, 끝나면 이 화면에 보드가 자동으로 표시됩니다. 이 페이지를 열어 둔 채 기다려 주세요.";
+  document.getElementById("statusGuide").innerHTML =
+    "· 핵심 발언 추출·공적 기록 대조 중<br>· 완료 시 자동 표시 · 페이지 열어두기";
   document.getElementById("statusUrl").innerHTML =
     '요청한 기사: <a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url) + "</a>";
   document.getElementById("statusNote").textContent = "";
@@ -887,7 +893,7 @@ function showDoneStatus() {
   box.classList.add("done-state");
   document.getElementById("statusTitle").textContent = "분석이 완료됐어요";
   document.getElementById("statusGuide").textContent =
-    "아래 대결 보드에서 양측의 핵심 문구와 판명 등급을 확인하세요. 문구를 누르면 근거 원문과 해설이 열립니다.";
+    "· 문구 클릭 시 근거·해설 확인";
   document.getElementById("statusActions").style.display = "none";
   var steps = document.querySelectorAll("#steps .step");
   Array.prototype.forEach.call(steps, function (s) { s.className = "step done"; });
@@ -969,7 +975,7 @@ function schedulePoll(id) {
   var delay = waited > 10 * 60 * 1000 ? 8000 : 2500;
   if (waited > 5 * 60 * 1000) {
     document.getElementById("statusNote").textContent =
-      "평소보다 오래 걸리고 있어요. 분석은 계속 진행 중이니 조금만 더 기다려 주세요. 페이지를 새로고침해도 이 요청의 결과를 다시 확인할 수 있습니다.";
+      "· 분석 계속 진행 중 · 새로고침해도 결과 확인 가능";
   }
   state.pollTimer = setTimeout(function () { pollOnce(id); }, delay);
 }
@@ -1068,7 +1074,7 @@ document.getElementById("refreshHistBtn").addEventListener("click", function () 
   }).catch(function () {
     document.getElementById("historyArea").innerHTML =
       '<div class="empty"><p class="big">지난 분석을 불러오지 못했어요</p>' +
-      "<p>인터넷 연결을 확인한 뒤 위의 새로고침 버튼을 눌러 주세요.</p></div>";
+      "<p>· 연결 확인 후 새로고침</p></div>";
     if (paramId) {
       kvGet("ff-result:" + paramId).then(function (raw) {
         var result = raw ? parseResultValue(raw, paramId) : null;
