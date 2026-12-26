@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>팩트 프레임 보드</title>
+<title>팩트렌즈</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{
@@ -915,7 +915,7 @@ function pollOnce(id) {
         showDoneStatus();
         try {
           if ("Notification" in window && Notification.permission === "granted") {
-            new Notification("팩트 프레임 보드", { body: "분석 완료" });
+            new Notification("팩트렌즈", { body: "분석 완료" });
           }
         } catch (e) {}
         renderBoard(result, { scroll: true });
