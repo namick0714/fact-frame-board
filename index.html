@@ -943,10 +943,10 @@ function requestNotifyPermission() {
     }
   } catch (e) {}
 }
-function notifyAnalysisComplete() {
+function notifyAnalysisComplete(id) {
   try {
     if (window.FactLensNative && window.FactLensNative.notifyAnalysisComplete) {
-      window.FactLensNative.notifyAnalysisComplete();
+      window.FactLensNative.notifyAnalysisComplete(id || "");
     } else if ("Notification" in window && Notification.permission === "granted") {
       new Notification("팩트렌즈", { body: "분석 완료" });
     }
@@ -964,7 +964,7 @@ function pollOnce(id) {
       if (result) {
         stopPolling();
         showDoneStatus();
-        notifyAnalysisComplete();
+        notifyAnalysisComplete(id);
         renderBoard(result, { scroll: true });
         loadHistory().catch(function () { /* 보드는 이미 표시됨 */ });
         toast("분석이 완료됐어요. 보드를 확인하세요.");
@@ -1001,6 +1001,12 @@ function startPolling(id, url) {
   showStatus(url);
   startElapsed();
   setIdInUrl(id);
+  // 앱에서는 요청 id를 네이티브에 넘겨, 앱을 종료해도 완료 알림이 오게 한다.
+  try {
+    if (window.FactLensNative && window.FactLensNative.watchAnalysis) {
+      window.FactLensNative.watchAnalysis(id);
+    }
+  } catch (e) {}
   pollOnce(id);
 }
 
