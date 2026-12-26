@@ -328,8 +328,14 @@
 
   /* ===== views ===== */
   .view{display:none}
-  .view.active{display:block}
-  .topnav{display:flex;align-items:center;gap:4px;margin:10px 0 14px;padding:4px;background:var(--panel2);border:1px solid var(--line);border-radius:999px}
+  .view.active{display:block;animation:viewIn .38s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .explain{animation:viewIn .38s cubic-bezier(.22,.61,.36,1) .06s both}
+  @media (prefers-reduced-motion:reduce){
+    .view.active,.explain{animation:none}
+    .topnav{transition:none}
+  }
+  .topnav{display:flex;align-items:center;gap:4px;margin:10px 0 14px;padding:4px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;transition:margin-top .38s cubic-bezier(.22,.61,.36,1)}
   .topnav button{flex:1;padding:12px;border-radius:999px;border:0;background:transparent;color:var(--sub);font-weight:700;font-size:15.5px;transition:background .15s ease,color .15s ease}
   .topnav button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 6px rgba(25,31,40,.10)}
   .wrap:has(>#viewHome.active)>.topnav{margin-top:calc(30vh - 20px)}
