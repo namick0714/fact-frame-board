@@ -342,9 +342,25 @@
   .backbtn{margin:0 0 14px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:14.5px;box-shadow:var(--shadow)}
   .explain{margin-top:34px}
 
+  /* ===== pull-to-refresh ===== */
+  body{overscroll-behavior-y:contain}
+  .ptr{
+    position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;z-index:70;
+    width:46px;height:46px;border-radius:50%;background:var(--panel);
+    border:1px solid var(--line);box-shadow:0 4px 16px rgba(25,31,40,.14);
+    display:grid;place-items:center;pointer-events:none;opacity:0;
+    transform:translate(-50%,-66px);will-change:transform,opacity;
+  }
+  .ptr svg{width:32px;height:32px;display:block;will-change:transform}
+  .ptr.ready{border-color:var(--dem)}
+  .ptr.settling{transition:transform .28s cubic-bezier(.22,.61,.36,1),opacity .28s ease}
+  .ptr.refreshing svg{animation:spin .8s linear infinite}
+  @media (prefers-reduced-motion:reduce){.ptr.refreshing svg{animation-duration:2.4s}.ptr.settling{transition:none}}
+
 </style>
 </head>
 <body>
+<div class="ptr nav-icon" id="ptr" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="ptrLensClip"><circle cx="21" cy="21" r="12.5"/></clipPath></defs><g clip-path="url(#ptrLensClip)"><rect class="lens-b" x="8.5" y="8.5" width="12.5" height="25"/><rect class="lens-r" x="21" y="8.5" width="12.5" height="25"/></g><circle class="lens-ring" cx="21" cy="21" r="12.5"/><path class="lens-ring" d="M30.5 30.5 40 40"/><path class="lens-check" d="M14.5 21.5 19 26 28 16.5"/></svg></div>
 <div class="wrap">
 
   <nav class="topnav"><button id="navHome" class="on" type="button">새 분석하기</button><span class="nav-icon" role="img" aria-label="팩트렌즈"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lensClip"><circle cx="21" cy="21" r="12.5"/></clipPath></defs><g clip-path="url(#lensClip)"><rect class="lens-b" x="8.5" y="8.5" width="12.5" height="25"/><rect class="lens-r" x="21" y="8.5" width="12.5" height="25"/></g><circle class="lens-ring" cx="21" cy="21" r="12.5"/><path class="lens-ring" d="M30.5 30.5 40 40"/><path class="lens-check" d="M14.5 21.5 19 26 28 16.5"/></svg></span><button id="navHistory" type="button">지난 분석</button></nav>
@@ -1093,6 +1109,99 @@ var _renderBoard=renderBoard;
 renderBoard=function(result,opts){_renderBoard(result,opts);showView("result");};
 var _showStatus=showStatus;
 showStatus=function(){_showStatus.apply(null,arguments);showView("waiting");};
+
+/* ===== 당겨서 새로고침 =====
+   스크롤 최상단에서 아래로 끌어당길 때만 동작해 좌우 스와이프·일반 스크롤과 충돌하지 않는다. */
+(function(){
+  var ptr=document.getElementById("ptr");
+  var ptrSvg=ptr.querySelector("svg");
+  var THRESHOLD=72, MAX_PULL=112;
+  var startX=null,startY=null,pull=0,active=false,refreshing=false;
+
+  function ptrSet(p){
+    pull=p;
+    ptr.style.transform="translate(-50%,"+(-66+p)+"px)";
+    ptr.style.opacity=String(Math.min(1,p/36));
+    ptrSvg.style.transform="rotate("+(p*3)+"deg) scale("+(0.85+Math.min(p,THRESHOLD)/THRESHOLD*0.15)+")";
+    ptr.classList.toggle("ready",p>=THRESHOLD);
+  }
+  function ptrHide(){
+    ptr.classList.add("settling");
+    ptrSet(0);
+    setTimeout(function(){ptr.classList.remove("settling");},300);
+  }
+  function cancel(){
+    startX=startY=null;
+    if(active&&!refreshing)ptrHide();
+    active=false;
+  }
+  function refreshCurrent(){
+    if(_curView==="result"&&state.currentId){
+      return kvGet("ff-result:"+state.currentId).then(function(raw){
+        var result=raw?parseResultValue(raw,state.currentId):null;
+        if(result)renderBoard(result);
+        return loadHistory();
+      });
+    }
+    /* 홈·지난 분석·대기: 데이터만 다시 조회한다. 대기 중 폴링은 건드리지 않는다. */
+    return loadHistory();
+  }
+  function doRefresh(){
+    refreshing=true;
+    ptr.classList.add("settling","refreshing");
+    ptrSet(74);
+    var started=Date.now();
+    refreshCurrent().then(function(){
+      toast("새로고침했어요.");
+    }).catch(function(){
+      toast("새로고침하지 못했어요. 연결을 확인해 주세요.");
+    }).then(function(){
+      var wait=Math.max(0,550-(Date.now()-started));
+      setTimeout(function(){
+        refreshing=false;
+        ptr.classList.remove("refreshing");
+        ptrHide();
+      },wait);
+    });
+  }
+
+  document.addEventListener("touchstart",function(e){
+    if(refreshing||e.touches.length!==1||window.scrollY>0||
+       document.getElementById("modalBack").classList.contains("show")){
+      startX=startY=null;active=false;return;
+    }
+    startX=e.touches[0].clientX;
+    startY=e.touches[0].clientY;
+    active=false;
+  },{passive:true});
+
+  document.addEventListener("touchmove",function(e){
+    if(startY===null||refreshing)return;
+    var dx=e.touches[0].clientX-startX;
+    var dy=e.touches[0].clientY-startY;
+    if(!active){
+      /* 가로 움직임이 우세하면 좌우 스와이프에 양보한다 */
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){startX=startY=null;return;}
+      if(dy<=0||window.scrollY>0)return;
+      active=true;
+      ptr.classList.remove("settling");
+    }
+    if(dy<=0){ptrSet(0);return;}
+    e.preventDefault(); /* 당기는 동안 페이지가 함께 스크롤되지 않게 */
+    ptrSet(Math.min(MAX_PULL,dy*0.5));
+  },{passive:false});
+
+  function onEnd(){
+    if(startY===null)return;
+    startX=startY=null;
+    if(!active)return;
+    active=false;
+    if(pull>=THRESHOLD)doRefresh();
+    else ptrHide();
+  }
+  document.addEventListener("touchend",onEnd,{passive:true});
+  document.addEventListener("touchcancel",cancel,{passive:true});
+})();
 </script>
 </body>
 </html>
