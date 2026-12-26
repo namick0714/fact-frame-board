@@ -180,6 +180,7 @@
   .seg-caution{background:#c08a3e} .seg-pending{background:#a8b2bd}
 
   .versus{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;position:relative}
+  .versus.single{grid-template-columns:1fr}
   .vs-badge{
     position:absolute;left:50%;top:26px;transform:translateX(-50%);z-index:2;
     width:40px;height:40px;border-radius:50%;background:var(--panel);color:var(--sub);
@@ -657,10 +658,17 @@ function renderBoard(result, opts) {
     html += '<div class="empty" style="margin-top:14px"><p class="big">추출된 핵심 발언이 없어요</p>' +
             "<p>이 기사에서는 대립하는 양측의 핵심 발언·주장을 찾지 못했습니다.</p></div>";
   } else {
-    html += '<div class="versus"><div class="vs-badge" aria-hidden="true">VS</div>' +
-            sideColumnHTML("dem", grouped.dem) +
-            sideColumnHTML("ppp", grouped.ppp) +
-            "</div>";
+    if (grouped.dem.length && grouped.ppp.length) {
+      html += '<div class="versus"><div class="vs-badge" aria-hidden="true">VS</div>' +
+              sideColumnHTML("dem", grouped.dem) +
+              sideColumnHTML("ppp", grouped.ppp) +
+              "</div>";
+    } else if (grouped.dem.length || grouped.ppp.length) {
+      var onlySide = grouped.dem.length ? "dem" : "ppp";
+      html += '<div class="versus single">' +
+              sideColumnHTML(onlySide, grouped[onlySide]) +
+              "</div>";
+    }
     if (grouped.other.length) {
       html += '<section class="other-side" aria-label="기타 발언">' +
         '<div class="side-head"><h3>그 밖의 발언</h3>' +
