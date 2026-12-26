@@ -79,16 +79,12 @@
     background:var(--panel);border:1px solid var(--line);border-radius:16px;
     padding:14px 16px;display:flex;gap:12px;align-items:flex-start;
   }
-  .legend-item .num{
-    flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
-    font-weight:800;font-size:15px;color:#fff;
-  }
   .legend-item h3{margin:1px 0 2px;font-size:15px;font-weight:800}
   .legend-item p{margin:0;font-size:13px;color:var(--sub);line-height:1.45}
-  .g-fact .num{background:var(--fact)} .g-fact h3{color:var(--fact)}
-  .g-false .num{background:var(--false)} .g-false h3{color:var(--false)}
-  .g-caution .num{background:#c08a3e} .g-caution h3{color:var(--caution)}
-  .g-pending .num{background:#98a3ae} .g-pending h3{color:var(--pending)}
+  .g-fact h3{color:var(--fact)}
+  .g-false h3{color:var(--false)}
+  .g-caution h3{color:var(--caution)}
+  .g-pending h3{color:var(--pending)}
 
   /* ---------- submit ---------- */
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -309,7 +305,6 @@
     .criteria h2{font-size:14.5px}
     .legend{grid-template-columns:1fr 1fr;gap:8px}
     .legend-item{padding:12px;gap:9px}
-    .legend-item .num{width:26px;height:26px;font-size:13.5px}
     .legend-item h3{font-size:14px}
     .legend-item p{font-size:12px}
     .form-row{flex-direction:column}
@@ -451,12 +446,12 @@
 
   </div>
   <section class="explain" id="explainBox">
-  <!-- ===== 4단계 등급 범례 ===== -->
+  <!-- ===== 등급 범례 ===== -->
   <section class="legend" aria-label="판명 등급 범례">
-    <div class="legend-item g-fact"><span class="num">1</span><div><h3>사실</h3><p>공적 기록과 일치</p></div></div>
-    <div class="legend-item g-pending"><span class="num">2</span><div><h3>불명</h3><p>확정 기록 없음·확인 불가</p></div></div>
-    <div class="legend-item g-caution"><span class="num">3</span><div><h3>주의</h3><p>프레이밍: 사실+과장 혼합</p></div></div>
-    <div class="legend-item g-false"><span class="num">4</span><div><h3>거짓</h3><p>강한 프레이밍: 기록 배치·근거 없는 단정</p></div></div>
+    <div class="legend-item g-fact"><div><h3>사실</h3><p>공적 기록과 일치</p></div></div>
+    <div class="legend-item g-pending"><div><h3>불명</h3><p>확정 기록 없음·확인 불가</p></div></div>
+    <div class="legend-item g-caution"><div><h3>주의</h3><p>프레이밍: 사실+과장 혼합</p></div></div>
+    <div class="legend-item g-false"><div><h3>거짓</h3><p>강한 프레이밍: 기록 배치·근거 없는 단정</p></div></div>
   </section>
   <!-- ===== 한계 안내 ===== -->
   <footer>
@@ -465,8 +460,8 @@
     <p>· 분야 무관: 정치·경제·과학·스포츠·기업 분쟁 등</p>
     <p>· 근거: <b>공적 기록만</b> (공식 발표·확정 발표·확정 판결)</p>
     <p>· 제외: <span class="exclude">미확정 공소장·일방 의혹</span></p>
-    <p>· 공격 목적 프레이밍만 3·4번</p>
-    <p>· 방어 주장은 근거 없으면 2번 불명</p>
+    <p>· 공격 목적 프레이밍만 주의·거짓</p>
+    <p>· 방어 주장은 근거 없으면 불명</p>
     <p>· 개인 의견은 평가 제외</p>
     <p>· 진행 중 사안은 불명, 확정 시 등급 변경 가능</p>
     <p>· 최종 판단은 독자 몫</p>
@@ -524,10 +519,10 @@ function kvList(prefix) {
 
 /* ================= 상수 / 유틸 ================= */
 var GRADES = {
-  fact:    { num: "1", label: "사실",           desc: "공적 기록과 일치" },
-  false:   { num: "4", label: "거짓",           desc: "강한 프레이밍: 기록 배치·근거 없는 단정" },
-  caution: { num: "3", label: "주의", desc: "프레이밍: 사실+과장 혼합" },
-  pending: { num: "2", label: "불명",           desc: "확정 기록 없음·확인 불가" }
+  fact:    { label: "사실",           desc: "공적 기록과 일치" },
+  false:   { label: "거짓",           desc: "강한 프레이밍: 기록 배치·근거 없는 단정" },
+  caution: { label: "주의", desc: "프레이밍: 사실+과장 혼합" },
+  pending: { label: "불명",           desc: "확정 기록 없음·확인 불가" }
 };
 var GRADE_ORDER = ["fact", "pending", "caution", "false"];
 var SIDES = {
@@ -568,12 +563,12 @@ function distOf(claims) {
 }
 function badgeHTML(grade) {
   var g = GRADES[grade];
-  return '<span class="badge badge-' + grade + '">' + g.num + " " + esc(g.label) + "</span>";
+  return '<span class="badge badge-' + grade + '">' + esc(g.label) + "</span>";
 }
 function distLegendHTML(dist, total) {
   return GRADE_ORDER.map(function (g) {
     if (!dist[g]) return "";
-    return '<span><i class="seg-' + g + '"></i>' + GRADES[g].num + " " + esc(GRADES[g].label) + " " + dist[g] + "건</span>";
+    return '<span><i class="seg-' + g + '"></i>' + esc(GRADES[g].label) + " " + dist[g] + "건</span>";
   }).join("") || '<span>판명된 문구가 없어요</span>';
 }
 
