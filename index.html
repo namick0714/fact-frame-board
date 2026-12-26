@@ -334,12 +334,15 @@
   .explain{animation:viewIn .38s cubic-bezier(.22,.61,.36,1) .06s both}
   @media (prefers-reduced-motion:reduce){
     .view.active,.explain{animation:none}
-    .topnav{transition:none}
+    .topnav,.wrap>.ad-slot{transition:none}
   }
   .topnav{display:flex;align-items:center;gap:4px;margin:10px 0 14px;padding:4px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;transition:margin-top .38s cubic-bezier(.22,.61,.36,1)}
   .topnav button{flex:1;padding:12px;border-radius:999px;border:0;background:transparent;color:var(--sub);font-weight:700;font-size:15.5px;transition:background .15s ease,color .15s ease}
   .topnav button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 6px rgba(25,31,40,.10)}
-  .wrap:has(>#viewHome.active)>.topnav{margin-top:calc(30vh - 20px)}
+  /* 홈·지난 분석: 전환 바를 화면 위에서 약 30% 높이에 두고, 그 위 공간은 광고 자리로 비워둠 */
+  .ad-slot{height:0;transition:height .38s cubic-bezier(.22,.61,.36,1)}
+  .wrap:has(>#viewHome.active)>.ad-slot,
+  .wrap:has(>#viewHistory.active)>.ad-slot{height:calc(30vh - 30px)}
   .backbtn{margin:0 0 14px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:14.5px;box-shadow:var(--shadow)}
   .explain{margin-top:34px}
 
@@ -364,6 +367,8 @@
 <div class="ptr nav-icon" id="ptr" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="ptrLensClip"><circle cx="21" cy="21" r="12.5"/></clipPath></defs><g clip-path="url(#ptrLensClip)"><rect class="lens-b" x="8.5" y="8.5" width="12.5" height="25"/><rect class="lens-r" x="21" y="8.5" width="12.5" height="25"/></g><circle class="lens-ring" cx="21" cy="21" r="12.5"/><path class="lens-ring" d="M30.5 30.5 40 40"/><path class="lens-check" d="M14.5 21.5 19 26 28 16.5"/></svg></div>
 <div class="wrap">
 
+  <!-- 광고 자리: 홈·지난 분석에서 전환 바 위 약 30% 빈 공간. 나중에 여기에 광고를 넣으면 됨 -->
+  <div class="ad-slot" id="adSlot" aria-hidden="true"></div>
   <nav class="topnav"><button id="navHome" class="on" type="button">새 분석하기</button><span class="nav-icon" role="img" aria-label="팩트렌즈"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lensClip"><circle cx="21" cy="21" r="12.5"/></clipPath></defs><g clip-path="url(#lensClip)"><rect class="lens-b" x="8.5" y="8.5" width="12.5" height="25"/><rect class="lens-r" x="21" y="8.5" width="12.5" height="25"/></g><circle class="lens-ring" cx="21" cy="21" r="12.5"/><path class="lens-ring" d="M30.5 30.5 40 40"/><path class="lens-check" d="M14.5 21.5 19 26 28 16.5"/></svg></span><button id="navHistory" type="button">지난 분석</button></nav>
   <div class="view active" id="viewHome">
   <!-- ===== URL 입력 ===== -->
