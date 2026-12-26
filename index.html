@@ -1067,6 +1067,22 @@ document.getElementById("refreshHistBtn").addEventListener("click", function () 
   var paramId = null;
   paramId = null; /* 기본 초기 페이지는 새 분석하기 */
 
+  /* 앱 공유받기: ?shared= 링크를 입력창에 채우고 바로 분석 요청 시작 */
+  var sharedAuto = false;
+  try {
+    var shared = new URLSearchParams(location.search).get("shared");
+    if (shared) {
+      var urlInput = document.getElementById("urlInput");
+      urlInput.value = shared;
+      if (!validateUrl(shared).error) {
+        sharedAuto = true;
+        var form = document.getElementById("submitForm");
+        if (form.requestSubmit) form.requestSubmit();
+        else form.dispatchEvent(new Event("submit", { cancelable: true }));
+      }
+    }
+  } catch (e) { /* 무시 */ }
+
   loadHistory().then(function (results) {
     if (paramId) {
       var found = results.filter(function (r) { return r.id === paramId; })[0];
@@ -1081,7 +1097,7 @@ document.getElementById("refreshHistBtn").addEventListener("click", function () 
       }).catch(function () {});
       return;
     }
-    showView("home");
+    if (!sharedAuto) showView("home");
   }).catch(function () {
     document.getElementById("historyArea").innerHTML =
       '<div class="empty"><p class="big">지난 분석을 불러오지 못했어요</p>' +
@@ -1118,7 +1134,7 @@ window.addEventListener("popstate",function(e){
   showView(name,true);
   if(name==="history") loadHistory();
 });
-history.replaceState({view:"home"},"",location.pathname+location.search);
+history.replaceState({view:"home"},"",location.pathname);
 _histReady=true;
 document.getElementById("navHome").addEventListener("click",function(){showView("home")});
 document.getElementById("navHistory").addEventListener("click",function(){showView("history");loadHistory();});
