@@ -930,6 +930,26 @@ function updateSteps(stage) {
   var titles = ["요청이 접수됐어요", "핵심 발언을 추출하고 있어요", "공적 기록과 대조하고 있어요", "분석이 완료됐어요"];
   document.getElementById("statusTitle").textContent = titles[idx];
 }
+/* 완료 알림: 요청한 기기에서만 로컬 알림. 앱(WebView)은 네이티브 브릿지 사용
+   (WebView에는 웹 Notification API가 없어 그대로는 알림이 뜨지 않는다). */
+function requestNotifyPermission() {
+  try {
+    if (window.FactLensNative && window.FactLensNative.requestNotificationPermission) {
+      window.FactLensNative.requestNotificationPermission();
+    } else if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+  } catch (e) {}
+}
+function notifyAnalysisComplete() {
+  try {
+    if (window.FactLensNative && window.FactLensNative.notifyAnalysisComplete) {
+      window.FactLensNative.notifyAnalysisComplete();
+    } else if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("팩트렌즈", { body: "분석 완료" });
+    }
+  } catch (e) {}
+}
 function pollOnce(id) {
   if (state.pollingId !== id) return;
   kvGet("ff-req:" + id).then(function (rawReq) {
@@ -942,11 +962,7 @@ function pollOnce(id) {
       if (result) {
         stopPolling();
         showDoneStatus();
-        try {
-          if ("Notification" in window && Notification.permission === "granted") {
-            new Notification("팩트렌즈", { body: "분석 완료" });
-          }
-        } catch (e) {}
+        notifyAnalysisComplete();
         renderBoard(result, { scroll: true });
         loadHistory().catch(function () { /* 보드는 이미 표시됨 */ });
         toast("분석이 완료됐어요. 보드를 확인하세요.");
@@ -1020,7 +1036,7 @@ document.getElementById("submitForm").addEventListener("submit", function (e) {
     mine.unshift({ id: id, url: check.url, createdAt: new Date().toISOString() });
     localStorage.setItem("ff-my-reqs", JSON.stringify(mine.slice(0, 20)));
   } catch (e) {}
-  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
+  requestNotifyPermission();
   kvSet("ff-req:" + id, payload).then(function () {
     input.value = "";
     startPolling(id, check.url);
