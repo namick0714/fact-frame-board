@@ -352,13 +352,13 @@
   <!-- ===== URL 입력 ===== -->
   <section class="panel submit-panel">
     <h2>뉴스 링크로 분석 요청하기</h2>
-    <p class="hint">기사 URL을 붙여넣으면 핵심 발언·주장 추출과 공적 기록 대조를 시작합니다. 정치, 경제, 과학, 스포츠 등 분야는 가리지 않습니다.</p>
+    <p class="hint">기사 URL이나 자막이 있는 유튜브 영상 링크를 붙여넣으면 핵심 발언·주장 추출과 공적 기록 대조를 시작합니다. 정치, 경제, 과학, 스포츠 등 분야는 가리지 않습니다.<br>자막이 없는 유튜브 영상은 처리가 불가능할 수 있어요.</p>
     <form id="submitForm" novalidate>
       <div class="form-row">
         <div class="url-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 5.93"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07L13 18.07"/></svg>
           <input id="urlInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-                 placeholder="https://… 뉴스 기사 주소" aria-label="뉴스 기사 URL" />
+                 placeholder="https://… 기사 또는 유튜브 영상 주소" aria-label="뉴스 기사 URL" />
         </div>
         <button class="btn-primary" id="submitBtn" type="submit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
