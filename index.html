@@ -144,6 +144,7 @@
     display:inline-flex;align-items:center;gap:7px;
   }
   .btn-ghost svg{width:16px;height:16px}
+  .btn-ghost.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
   .status-note{margin:12px 0 0;font-size:13px;color:var(--faint)}
   .status.done-state .spinner{display:none}
   .done-icon{display:none;flex:none;width:34px;height:34px;border-radius:50%;background:var(--fact-bg);color:var(--fact);place-items:center}
@@ -437,9 +438,9 @@
   <div class="section-head">
     <h2>지난 분석</h2>
     <span class="spacer"></span>
-    <button class="btn-ghost" id="refreshHistBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-      새로고침
+    <button class="btn-ghost" id="myHistBtn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      내 분석
     </button>
   </div>
   <div id="historyArea">
@@ -586,6 +587,7 @@ function toast(msg) {
 /* ================= 상태 ================= */
 var state = {
   history: [],        // 분석 결과 객체 배열 (최신순)
+  mineOnly: false,    // 지난 분석에서 내 요청만 보기 토글
   currentId: null,    // 보드에 표시 중인 결과 id
   pollingId: null,    // 폴링 중인 요청 id
   pollTimer: null,
@@ -784,14 +786,32 @@ function parseResultValue(raw, keyId) {
   } catch (e) { return null; }
 }
 
+function myReqIds() {
+  var ids = {};
+  try {
+    JSON.parse(localStorage.getItem("ff-my-reqs") || "[]").forEach(function (r) {
+      if (r && r.id) ids[r.id] = 1;
+    });
+  } catch (e) {}
+  return ids;
+}
+
 function renderHistory() {
   var area = document.getElementById("historyArea");
-  if (!state.history.length) {
-    area.innerHTML = '<div class="empty"><p class="big">아직 분석 완료된 기사가 없어요</p>' +
-      "<p>· 링크 입력 시 여기에 기록</p></div>";
+  var list = state.history;
+  if (state.mineOnly) {
+    var mine = myReqIds();
+    list = state.history.filter(function (r) { return mine[r.id]; });
+  }
+  if (!list.length) {
+    area.innerHTML = state.mineOnly
+      ? '<div class="empty"><p class="big">아직 내가 요청한 분석이 없어요</p>' +
+        "<p>· 이 기기에서 요청한 분석만 표시</p></div>"
+      : '<div class="empty"><p class="big">아직 분석 완료된 기사가 없어요</p>' +
+        "<p>· 링크 입력 시 여기에 기록</p></div>";
     return;
   }
-  area.innerHTML = '<div class="history-grid">' + state.history.map(function (r) {
+  area.innerHTML = '<div class="history-grid">' + list.map(function (r) {
     var claims = r.claims || [];
     var dist = distOf(claims);
     var demCount = claims.filter(function (c) { return sideOf(c) === "dem"; }).length;
@@ -1060,14 +1080,11 @@ document.getElementById("urlInput").addEventListener("input", function () {
   document.getElementById("formError").classList.remove("show");
 });
 
-document.getElementById("refreshHistBtn").addEventListener("click", function () {
-  var btn = this;
-  btn.disabled = true;
-  loadHistory().then(function () {
-    toast("지난 분석 목록을 새로고침했어요.");
-  }).catch(function () {
-    toast("목록을 불러오지 못했어요. 연결을 확인해 주세요.");
-  }).then(function () { btn.disabled = false; });
+document.getElementById("myHistBtn").addEventListener("click", function () {
+  state.mineOnly = !state.mineOnly;
+  this.classList.toggle("on", state.mineOnly);
+  this.setAttribute("aria-pressed", state.mineOnly ? "true" : "false");
+  renderHistory();
 });
 
 /* ================= 초기 로딩 ================= */
