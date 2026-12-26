@@ -92,7 +92,7 @@
 
   /* ---------- submit ---------- */
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .submit-panel{margin-top:14px;padding:24px 26px}
+  .submit-panel{margin-top:0;padding:24px 26px}
   .submit-panel h2{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:-.01em}
   .submit-panel .hint{margin:0 0 16px;color:var(--sub);font-size:14px}
   .form-row{display:flex;gap:10px}
@@ -319,20 +319,17 @@
   }
 
   /* ===== refined theme ===== */
-  .hero-mark{display:flex;align-items:center;justify-content:center;gap:14px;padding:34px 16px 2px}
-  .hero-mark .dot{width:12px;height:12px;border-radius:50%}
-  .hero-mark .dot-b{background:var(--dem)}
-  .hero-mark .dot-r{background:var(--ppp)}
-  .hero-mark .vs-pill{padding:5px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--sub);font-size:12.5px;font-weight:800;letter-spacing:.08em;box-shadow:var(--shadow)}
-  .logo-row{text-align:center;padding:14px 16px 34px}
-  .logo-row h1{margin:0;font-size:clamp(34px,6vw,50px);font-weight:800;letter-spacing:-.025em;color:var(--ink)}
-  .logo-row h1 .b{color:var(--dem)}
-  .logo-row h1 .r{color:var(--ppp)}
+  .nav-icon{flex:none;width:46px;height:46px;display:grid;place-items:center}
+  .nav-icon svg{width:40px;height:40px;display:block}
+  .nav-icon .lens-b{fill:var(--dem)}
+  .nav-icon .lens-r{fill:var(--ppp)}
+  .nav-icon .lens-ring{fill:none;stroke:var(--dem-deep);stroke-width:3;stroke-linecap:round}
+  .nav-icon .lens-check{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 
   /* ===== views ===== */
   .view{display:none}
   .view.active{display:block}
-  .topnav{display:flex;gap:4px;margin:0 0 16px;padding:4px;background:var(--panel2);border:1px solid var(--line);border-radius:999px}
+  .topnav{display:flex;align-items:center;gap:4px;margin:10px 0 14px;padding:4px;background:var(--panel2);border:1px solid var(--line);border-radius:999px}
   .topnav button{flex:1;padding:12px;border-radius:999px;border:0;background:transparent;color:var(--sub);font-weight:700;font-size:15.5px;transition:background .15s ease,color .15s ease}
   .topnav button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 6px rgba(25,31,40,.10)}
   .backbtn{margin:0 0 14px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:14.5px;box-shadow:var(--shadow)}
@@ -343,13 +340,8 @@
 <body>
 <div class="wrap">
 
-  <nav class="topnav"><button id="navHome" class="on" type="button">분석하기</button><button id="navHistory" type="button">지난 분석</button></nav>
+  <nav class="topnav"><button id="navHistory" type="button">지난 분석</button><span class="nav-icon" role="img" aria-label="팩트렌즈"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lensClip"><circle cx="21" cy="21" r="12.5"/></clipPath></defs><g clip-path="url(#lensClip)"><rect class="lens-b" x="8.5" y="8.5" width="12.5" height="25"/><rect class="lens-r" x="21" y="8.5" width="12.5" height="25"/></g><circle class="lens-ring" cx="21" cy="21" r="12.5"/><path class="lens-ring" d="M30.5 30.5 40 40"/><path class="lens-check" d="M14.5 21.5 19 26 28 16.5"/></svg></span><button id="navHome" class="on" type="button">새 분석하기</button></nav>
   <div class="view active" id="viewHome">
-  <!-- ===== 상단: 서비스 소개 + 판명 기준 ===== -->
-  <header class="hero">
-    <div class="hero-mark" aria-hidden="true"><span class="dot dot-b"></span><span class="vs-pill">VS</span><span class="dot dot-r"></span></div>
-    <div class="logo-row"><h1><span class="b">팩트</span> <span class="r">프레임</span> 보드</h1></div>
-  </header>
   <!-- ===== URL 입력 ===== -->
   <section class="panel submit-panel">
     <h2>뉴스 링크로 분석 요청하기</h2>
