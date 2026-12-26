@@ -338,6 +338,8 @@
   .ad-slot{height:0;transition:height .38s cubic-bezier(.22,.61,.36,1)}
   .wrap:has(>#viewHome.active)>.ad-slot,
   .wrap:has(>#viewHistory.active)>.ad-slot{height:calc(30vh - 30px)}
+  /* 결과 페이지에서는 전환 바를 숨김 (뒤로 가기·"새 분석하기" 버튼으로 이동) */
+  .wrap:has(>#viewResult.active)>.topnav{display:none}
   .backbtn{margin:0 0 14px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:14.5px;box-shadow:var(--shadow)}
   .explain{margin-top:34px}
 
