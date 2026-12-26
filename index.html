@@ -1043,7 +1043,15 @@ document.getElementById("refreshHistBtn").addEventListener("click", function () 
 })();
 
 /* ===== views ===== */
-function showView(name){
+var _curView="home", _histReady=false;
+function showView(name,fromPop){
+  if(_histReady&&!fromPop&&name!==_curView){
+    /* 뷰 전환을 브라우저 히스토리에 쌓아 휴대폰 뒤로 가기가 이전 뷰로 돌아가게 한다.
+       대기→결과는 같은 흐름이라 교체해서, 결과에서 뒤로 가면 대기 화면이 아닌 그 전 화면으로 간다. */
+    if(_curView==="waiting"&&name==="result") history.replaceState({view:name},"","#"+name);
+    else history.pushState({view:name},"","#"+name);
+  }
+  _curView=name;
   ["Home","Waiting","Result","History"].forEach(function(v){
     document.getElementById("view"+v).classList.toggle("active", v.toLowerCase()===name);
   });
@@ -1052,6 +1060,13 @@ function showView(name){
   document.getElementById("explainBox").style.display = (name==="home") ? "" : "none";
   window.scrollTo({top:0,behavior:"smooth"});
 }
+window.addEventListener("popstate",function(e){
+  var name=(e.state&&e.state.view)||"home";
+  showView(name,true);
+  if(name==="history") loadHistory();
+});
+history.replaceState({view:"home"},"",location.pathname+location.search);
+_histReady=true;
 document.getElementById("navHome").addEventListener("click",function(){showView("home")});
 document.getElementById("navHistory").addEventListener("click",function(){showView("history");loadHistory();});
 var _tx=null,_ty=null;
