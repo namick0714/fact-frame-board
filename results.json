@@ -1,5 +1,59 @@
 [
   {
+    "analyzedAt": "2026-12-29T01:29:58+09:00",
+    "claims": [
+      {
+        "basis": "Stacks Project는 환이 뇌터 환인 것을 모든 아이디얼이 유한생성이라는 조건으로 정의하며, 이는 아이디얼의 오름사슬 조건(ACC)과 동등하다고 명시한다.",
+        "basisSource": "The Stacks Project (컬럼비아대) 10.31 Noetherian rings",
+        "basisUrl": "https://stacks.math.columbia.edu/tag/00FM",
+        "grade": "fact",
+        "note": "영상 속 특정 층수에서 멈추는 장면은 비유다. ACC는 각 사슬이 결국 안정화된다는 뜻이지, 모든 사슬에 공통인 고정 상한을 뜻하지 않는다.",
+        "party": "인스타그램 수학 교육 릴스 제작자 (@roblo.xmath)",
+        "quote": "모든 사슬이 무조건 멈추는 Noetherian … EVERY IDEAL IS FINITELY GENERATED",
+        "side": "other",
+        "speaker": "영상 내레이션·화면 문구"
+      },
+      {
+        "basis": "힐베르트 기저 정리의 표준 진술이 정확히 이것이다. 스탠퍼드대 강의 노트도 R이 뇌터 환이면 R[x]가 뇌터 환이라고 적고, 유한 개 변수로 귀납 확장된다고 설명한다.",
+        "basisSource": "스탠퍼드대 Ravi Vakil, Introduction to Algebraic Geometry Class 3",
+        "basisUrl": "http://math.stanford.edu/~vakil/725/class3.pdf",
+        "grade": "fact",
+        "note": "변수 하나를 더하는 경우뿐 아니라 유한 개 변수를 더해도 뇌터 성질이 유지된다.",
+        "party": "인스타그램 수학 교육 릴스 제작자 (@roblo.xmath)",
+        "quote": "R이 Noetherian이면 R[x]도 Noetherian인데요 — HILBERT BASIS THEOREM",
+        "side": "other",
+        "speaker": "영상 내레이션·화면 문구"
+      },
+      {
+        "basis": "Stacks Project Lemma 10.31.1은 뇌터 환의 국소화가 뇌터 환이고, 몫환 R/I도 뇌터 환임을 명시한다. 스탠퍼드대 강의 노트도 같은 두 성질을 나열한다.",
+        "basisSource": "The Stacks Project (컬럼비아대) Lemma 10.31.1",
+        "basisUrl": "https://stacks.math.columbia.edu/tag/00FM",
+        "grade": "fact",
+        "note": "전제는 R이 뇌터 환이고, I는 아이디얼, S는 곱셈집합인 경우다.",
+        "party": "인스타그램 수학 교육 릴스 제작자 (@roblo.xmath)",
+        "quote": "QUOTIENT R/I · LOCALIZATION S⁻¹R — Quotient, Localization도 Noetherian인가요? 네",
+        "side": "other",
+        "speaker": "영상 내레이션·화면 문구"
+      },
+      {
+        "basis": "무한히 많은 변수의 다항식환은 비뇌터 환의 표준 예시다. (x₁)⊂(x₁,x₂)⊂(x₁,x₂,x₃)⊂… 사슬이 안정화되지 않기 때문이다. Encyclopedia of Mathematics도 체 위 무한 변수 다항식환이 뇌터 환이 아니라고 명시한다.",
+        "basisSource": "Encyclopedia of Mathematics, Noetherian ring",
+        "basisUrl": "https://encyclopediaofmath.org/wiki/Noetherian_ring",
+        "grade": "fact",
+        "note": "유한 개 변수까지는 힐베르트 기저 정리로 뇌터 환이지만, 무한 개에서는 성립하지 않는다는 대비가 정확하다.",
+        "party": "인스타그램 수학 교육 릴스 제작자 (@roblo.xmath)",
+        "quote": "k[x₁, x₂, x₃, …] INFINITE VARIABLES NON-NOETHERIAN — (x₁), (x₁,x₂), (x₁,x₂,x₃)",
+        "side": "other",
+        "speaker": "영상 화면 문구"
+      }
+    ],
+    "id": "my7b855hbzayum",
+    "source": "인스타그램 @roblo.xmath",
+    "summary": "대립하는 두 주체가 있는 콘텐츠가 아니라, 로블록스풍 애니메이션으로 뇌터 환(Noetherian ring)을 건물 공사에 비유해 설명하는 수학 교육 릴스다. 캡션은 없고 화면 문구와 내레이션으로 내용이 전달된다. 핵심 설명은 모두 표준 가환대수 정리와 일치한다. 뇌터 환에서는 아이디얼의 오름사슬이 결국 멈추며 이는 모든 아이디얼이 유한생성이라는 조건과 동등하고, R이 뇌터 환이면 다항식환 R[x], 몫환 R/I, 국소화 S⁻¹R도 뇌터 환이며, 변수가 무한히 많은 k[x₁,x₂,x₃,…]는 뇌터 환이 아니다. 다만 영상 속 50층·4층 같은 층수는 비유일 뿐, 뇌터 조건이 모든 사슬에 공통으로 적용되는 고정된 최대 길이를 정해 주는 것은 아니다. 각 사슬이 유한 단계에서 안정화된다는 뜻이다.",
+    "title": "건물 공사 비유로 설명한 뇌터 환과 힐베르트 기저 정리",
+    "url": "https://www.instagram.com/reel/Dg5EkktT6ZV/?jplx=ZmR4cjM4YXZnazUy"
+  },
+  {
     "id": "my4jci9p7gehzf",
     "url": "https://www.instagram.com/p/DhaZ63TvK3j/?utm_source=ig_web_button_native_share",
     "title": "‘정부 돈 요구·한은 거절 뒤 세종 이전’ 세 줄로 잇는 게시물",
