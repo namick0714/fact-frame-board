@@ -1,5 +1,26 @@
 [
   {
+    "id": "my8etj7bumcho7",
+    "url": "https://example.com/",
+    "title": "Example Domain — 문서 예시용 도메인 안내",
+    "source": "example.com",
+    "analyzedAt": "2026-12-29T16:55:13+09:00",
+    "summary": "대립하는 두 주체의 주장은 담기지 않은 안내 페이지다. 페이지 문구대로 이 도메인은 허가 없이 문서 예시에 쓰도록 마련된 예시 도메인이며, 이는 IETF RFC 2606이 example.com을 예시용으로 예약된 2단계 도메인으로 명시한 공적 기록과 일치한다. 상대 공격 목적의 프레이밍은 없다.",
+    "claims": [
+      {
+        "side": "other",
+        "speaker": "example.com 페이지",
+        "party": "IANA 예시 도메인",
+        "quote": "This domain is for use in documentation examples without needing permission.",
+        "grade": "fact",
+        "basis": "IETF RFC 2606(BCP 32)은 IANA가 example.com, example.net, example.org를 예시로 사용할 수 있도록 예약한 2단계 도메인으로 명시한다.",
+        "basisSource": "IETF RFC 2606",
+        "basisUrl": "https://datatracker.IETF.org/doc/rfc2606/",
+        "note": "대립 주장이 없는 단일 안내 문구라 한쪽만 표시했다. 뒤 문장의 테스트·모니터링 의존 자제 권고는 평가 대상이 아니어서 제외했다."
+      }
+    ]
+  },
+  {
     "id": "my8atpzdu4zab9",
     "url": "https://www.instagram.com/p/DhedSnNE8Pv/?img_index=4&jplx=MWZ5ZWphbWs4ZXd6eg==",
     "title": "고려대 세종 학생총회 후원 감사 게시물 — 술당포 어묵탕 500인분 표기",
